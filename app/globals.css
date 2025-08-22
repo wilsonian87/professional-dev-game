@@ -1,26 +1,577 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
+/* Enhanced Stardew Valley Color Palette */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sage-primary: #7C9885;    /* Deeper sage green */
+  --earth-brown: #8B5A3C;     /* Warm earth tone */
+  --sunshine: #F4A261;        /* Golden accents */
+  --cream-bg: #FAF8F5;        /* Soft background */
+  --forest-dark: #4A5D23;     /* Dark green accents */
+  --berry-red: #C73E1D;       /* Action highlights */
+  --warm-white: #FAF9F6;      /* Existing warm white */
+  --charcoal: #2D3748;        /* Text color */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Base Styles */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--cream-bg);
+  color: var(--charcoal);
+  line-height: 1.6;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Game Title Styling */
+.game-title {
+  font-family: 'Georgia', serif;
+  color: var(--forest-dark);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Enhanced Button Styles */
+.btn-primary {
+  @apply bg-[#7C9885] hover:bg-[#6A8A73] text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl;
+  transform: scale(1);
+  box-shadow: 0 4px 20px rgba(124, 152, 133, 0.3);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(124, 152, 133, 0.4);
+}
+
+.btn-secondary {
+  @apply bg-[#8B5A3C] hover:bg-[#7A4F35] text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl;
+  transform: scale(1);
+  box-shadow: 0 4px 20px rgba(139, 90, 60, 0.3);
+}
+
+.btn-secondary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(139, 90, 60, 0.4);
+}
+
+.btn-accent {
+  @apply bg-[#F4A261] hover:bg-[#E89457] text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl;
+  transform: scale(1);
+  box-shadow: 0 4px 20px rgba(244, 162, 97, 0.3);
+}
+
+.btn-accent:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(244, 162, 97, 0.4);
+}
+
+/* Enhanced Card Styles */
+.card {
+  @apply bg-white rounded-2xl shadow-xl border border-gray-100 transition-all duration-300;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+}
+
+/* Smooth Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Animation Classes */
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.8s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Enhanced Form Styles */
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #7C9885;
+  transform: scale(1.02);
+  box-shadow: 0 0 0 3px rgba(124, 152, 133, 0.1);
+}
+
+/* Enhanced Modal Styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 28rem;
+  width: 100%;
+  margin: 0 16px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: bounceIn 0.6s ease-out;
+}
+
+/* Enhanced Loading States */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+  border-radius: 50%;
+  border: 4px solid #e5e7eb;
+  border-top-color: #7C9885;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Enhanced Progress Bars */
+.progress-bar {
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+  height: 12px;
+}
+
+.progress-fill {
+  background: linear-gradient(to right, #7C9885, #F4A261);
+  height: 100%;
+  border-radius: 9999px;
+  transition: all 1s ease-out;
+  box-shadow: 0 2px 8px rgba(124, 152, 133, 0.3);
+}
+
+/* Enhanced Dice Styles */
+.dice {
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  border: 2px solid #e5e7eb;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dice:hover {
+  transform: scale(1.05) rotate(5deg);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+}
+
+.dice:active {
+  transform: scale(0.95);
+}
+
+/* Enhanced Game Board Styles */
+.game-board {
+  background: linear-gradient(135deg, #FAF8F5, #F0EDE8);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+
+/* Enhanced Action Tile Styles */
+.action-tile {
+  background-color: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.action-tile:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+  border-color: var(--sage-primary);
+}
+
+/* Enhanced Skill Bar Styles */
+.skill-bar {
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+  height: 16px;
+}
+
+.skill-fill {
+  background: linear-gradient(to right, #7C9885, #F4A261);
+  height: 100%;
+  border-radius: 9999px;
+  transition: all 1s ease-out;
+  box-shadow: 0 2px 8px rgba(124, 152, 133, 0.3);
+}
+
+/* Enhanced Character Class Cards */
+.class-card {
+  padding: 24px;
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.class-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.class-card.selected {
+  border-color: #7C9885;
+  background-color: rgba(124, 152, 133, 0.05);
+  box-shadow: 0 8px 24px rgba(124, 152, 133, 0.2);
+}
+
+/* Enhanced Avatar Styles */
+.avatar-upload {
+  background-color: #f3f4f6;
+  color: #374151;
+  border-radius: 12px;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.avatar-upload:hover {
+  background-color: #e5e7eb;
+  transform: scale(1.02);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* Enhanced Leaderboard Styles */
+.leaderboard-card {
+  background-color: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border: 1px solid #f3f4f6;
+  transition: all 0.3s ease;
+}
+
+.leaderboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+/* Enhanced Navigation Styles */
+.nav-link {
+  color: #6b7280;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: #7C9885;
+}
+
+.nav-link.active {
+  color: #7C9885;
+  font-weight: 600;
+}
+
+/* Enhanced Success/Error Messages */
+.message-success {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.1);
+}
+
+.message-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.1);
+}
+
+/* Enhanced Stats Display */
+.stats-card {
+  background: linear-gradient(135deg, white, #f9fafb);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  border: 1px solid #f3f4f6;
+}
+
+.stats-number {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #7C9885;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Enhanced Page Transitions */
+.page-transition {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Enhanced Mobile Responsiveness */
+@media (max-width: 768px) {
+  .modal-content {
+    margin: 0 8px;
+    padding: 24px;
+  }
+  
+  .game-board {
+    padding: 16px;
+  }
+  
+  .stats-number {
+    font-size: 1.875rem;
+  }
+}
+
+/* Enhanced Focus States for Accessibility */
+.btn-primary:focus,
+.btn-secondary:focus,
+.btn-accent:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(124, 152, 133, 0.3);
+}
+
+.form-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(124, 152, 133, 0.3);
+}
+
+/* Enhanced Hover Effects */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+}
+
+/* Enhanced Loading Animations */
+.loading-dots {
+  display: inline-block;
+}
+
+.loading-dots::after {
+  content: '';
+  animation: loadingDots 1.5s infinite;
+}
+
+@keyframes loadingDots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
+
+/* Game Board Icon System */
+.action-tile-icon {
+  opacity: 0.7;
+  font-size: 1rem;
+  filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1));
+  transition: all 0.3s ease;
+}
+
+.action-tile-icon:hover {
+  opacity: 0.9;
+  transform: scale(1.1);
+}
+
+.path-indicator {
+  opacity: 0.5;
+  fill: #9CA3AF;
+  transition: opacity 0.3s ease;
+}
+
+.path-indicator:hover {
+  opacity: 0.7;
+}
+
+.special-tile-icon {
+  opacity: 0.8;
+  font-size: 1.2rem;
+  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+  transition: all 0.3s ease;
+}
+
+.special-tile-icon:hover {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Category-specific hover effects */
+.category-skill:hover .category-bg {
+  background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+}
+
+.category-network:hover .category-bg {
+  background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+}
+
+.category-showcase:hover .category-bg {
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+}
+
+.category-strategy:hover .category-bg {
+  background: linear-gradient(135deg, #E9D5FF, #C4B5FD);
+}
+
+.category-build:hover .category-bg {
+  background: linear-gradient(135deg, #FED7AA, #FDBA74);
+}
+
+/* RPG System Animations */
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(12deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) rotate(12deg);
+  }
+  70% {
+    transform: scale(0.9) rotate(12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(12deg);
+  }
+}
+
+/* Question Card Animations */
+.question-card {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease-in-out;
+}
+
+.card-flip {
+  transform: rotateY(180deg);
+}
+
+/* Difficulty Card Hover Effects */
+.difficulty-card {
+  transition: all 0.3s ease;
+}
+
+.difficulty-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Category Card Enhancements */
+.category-card {
+  transition: all 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+}
+
+/* Floating Animation for Cards */
+.floating-card {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
